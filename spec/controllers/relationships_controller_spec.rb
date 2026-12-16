@@ -11,13 +11,15 @@ describe RelationshipsController do
 
     it "should increment the Relationship count" do
       expect do
-        xhr :post, :create, relationship: { followed_id: other_user.id }
+        post :create, xhr: true,
+                    params: { relationship: { followed_id: other_user.id } }
       end.to change(Relationship, :count).by(1)
     end
 
     it "should respond with success" do
-      xhr :post, :create, relationship: { followed_id: other_user.id }
-      expect(response).to be_success
+      post :create, xhr: true,
+                    params: { relationship: { followed_id: other_user.id } }
+      expect(response).to be_successful
     end
   end
 
@@ -30,13 +32,13 @@ describe RelationshipsController do
 
     it "should decrement the Relationship count" do
       expect do
-        xhr :delete, :destroy, id: relationship.id
+        delete :destroy, xhr: true, params: { id: relationship.id }
       end.to change(Relationship, :count).by(-1)
     end
 
     it "should respond with success" do
-      xhr :delete, :destroy, id: relationship.id
-      expect(response).to be_success
+      delete :destroy, xhr: true, params: { id: relationship.id }
+      expect(response).to be_successful
     end
   end
 end
