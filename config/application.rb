@@ -7,11 +7,12 @@
     require "sprockets/railtie"
     # require "rails/test_unit/railtie"
 
-    # Assets should be precompiled for production (so we don't need the gems loaded then)
-    Bundler.require(*Rails.groups(assets: %w(development test)))
+    Bundler.require(*Rails.groups)
 
     module SampleApp
       class Application < Rails::Application
+        config.load_defaults 8.1
+
         # Settings in config/environments/* take precedence over those specified here.
         # Application configuration should go into files in config/initializers
         # -- all .rb files in that directory are automatically loaded.
@@ -25,7 +26,5 @@
         # config.i18n.default_locale = :de
         # I18n.enforce_available_locales = true
         I18n.enforce_available_locales = true
-
-        config.assets.precompile += %w(*.png *.jpg *.jpeg *.gif)
       end
     end

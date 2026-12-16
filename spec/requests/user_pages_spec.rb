@@ -203,7 +203,7 @@ describe "User pages" do
       end
       before do
         sign_in user, no_capybara: true
-        patch user_path(user), params
+        patch user_path(user), params: params
       end
       specify { expect(user.reload).not_to be_admin }
     end
